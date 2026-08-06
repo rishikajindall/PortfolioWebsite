@@ -109,6 +109,22 @@
         <div class="timeline-item">
           <div class="timeline-dot"></div>
           <div class="timeline-content">
+            <h3>August 2026</h3>
+            <p>Started as a First Year TA for UT Dallas's ECS First Year Program — delivering the leadership and mentoring framework built with Dr. Burleson's working group</p>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-content">
+            <h3>July 2026</h3>
+            <p>Joined Women Who Compute as Secretary</p>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-content">
             <h3>June 2026</h3>
             <p>Shipped 4-agent AI Market Intelligence system for Wayfair's Rugs category team — full pipeline from data collection to executive dashboard in under 15 minutes</p>
           </div>
@@ -119,6 +135,14 @@
           <div class="timeline-content">
             <h3>May 2026</h3>
             <p>Started AI Extern role with Wayfair through Extern</p>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-content">
+            <h3>May 2026</h3>
+            <p>Completed term as Freshman Mentor at UT Dallas</p>
           </div>
         </div>
 
@@ -319,17 +343,17 @@
 
       <div class="cards-grid">
 
-            <!-- Wayfair AI Extern -->
+            <!-- First Year TA -->
             <div class="carousel-card" data-aos="fade-up">
-              <h3 class="work-title">AI Extern</h3>
-              <p class="company-name">Wayfair (via Extern)</p>
-              <p class="work-time">May 2026 – Jun 2026</p>
+              <h3 class="work-title">First Year TA</h3>
+              <p class="company-name">ECS First Year Program, The University of Texas at Dallas</p>
+              <p class="work-time">August 2026 – Present</p>
               <div class="work-desc">
-                <p>Architected and shipped a production-ready 4-agent AI market intelligence system for Wayfair's Rugs category team, automating the entire research pipeline from data collection to executive reporting.</p>
+                <p>Serve as a Teaching Assistant for UT Dallas's ECS First Year Program, supporting incoming first-year engineering and computer science students.</p>
                 <ul>
-                  <li data-aos="fade-up" data-aos-delay="100">Architected a 4-agent AI system in n8n automating data collection across 7+ sources — Amazon, Wayfair, Walmart, Instagram, Pinterest, and home decor blogs</li>
-                  <li data-aos="fade-up" data-aos-delay="150">Engineered end-to-end LLM workflows integrating Google Gemini, Mistral, and Hugging Face FLUX.1 — cutting manual research from several hours to under 15 minutes</li>
-                  <li data-aos="fade-up" data-aos-delay="200">Delivered an interactive 6-section HTML executive dashboard with automated Google Drive delivery, surfacing pricing gaps, whitespace opportunities, supplier insights, and strategic recommendations directly to the category team</li>
+                  <li data-aos="fade-up" data-aos-delay="100">Lead two weekly discussion sections for first-year ECS students</li>
+                  <li data-aos="fade-up" data-aos-delay="150">Guide students through course material, assignments, and campus resources</li>
+                  <li data-aos="fade-up" data-aos-delay="200">Coordinate with faculty leads and fellow TAs during weekly staff meetings to align section content and expectations</li>
                 </ul>
               </div>
             </div>
@@ -345,6 +369,21 @@
                   <li data-aos="fade-up" data-aos-delay="100">Solely manage the official Jonsson Ambassadors Instagram — producing all 29 posts and driving 20,000+ total views through recruitment content, major comparison series, and ambassador spotlights</li>
                   <li data-aos="fade-up" data-aos-delay="150">Spearhead multichannel recruitment campaigns — designing promotional posters, crafting mass email outreach, and managing Instagram content across 15+ events to drive prospective student engagement at scale</li>
                   <li data-aos="fade-up" data-aos-delay="200">Conduct campus tours and one-on-one consultations engaging 100+ prospective students and families with program and curriculum-level insights</li>
+                </ul>
+              </div>
+            </div>
+
+            <!-- Wayfair AI Extern -->
+            <div class="carousel-card" data-aos="fade-up">
+              <h3 class="work-title">AI Extern</h3>
+              <p class="company-name">Wayfair (via Extern)</p>
+              <p class="work-time">May 2026 – Jun 2026</p>
+              <div class="work-desc">
+                <p>Architected and shipped a production-ready 4-agent AI market intelligence system for Wayfair's Rugs category team, automating the entire research pipeline from data collection to executive reporting.</p>
+                <ul>
+                  <li data-aos="fade-up" data-aos-delay="100">Architected a 4-agent AI system in n8n automating data collection across 7+ sources — Amazon, Wayfair, Walmart, Instagram, Pinterest, and home decor blogs</li>
+                  <li data-aos="fade-up" data-aos-delay="150">Engineered end-to-end LLM workflows integrating Google Gemini, Mistral, and Hugging Face FLUX.1 — cutting manual research from several hours to under 15 minutes</li>
+                  <li data-aos="fade-up" data-aos-delay="200">Delivered an interactive 6-section HTML executive dashboard with automated Google Drive delivery, surfacing pricing gaps, whitespace opportunities, supplier insights, and strategic recommendations directly to the category team</li>
                 </ul>
               </div>
             </div>
@@ -417,6 +456,15 @@
     </div>
 
     <div class="projects-grid tab-content" id="technical-projects">
+      <div class="project-card">
+        <div class="project-meta"><span class="project-category">[Data Pipelines + AI]</span></div>
+        <h3>Internship Insight — AI & Data Internship Market Dashboard</h3>
+        <p>A live dashboard answering one question: which skills are AI and data internship postings actually asking for right now? An automated n8n pipeline scrapes 120+ postings per run via the JSearch API, extracts structured skills with batched Google Gemini calls, dedupes against Supabase, and feeds a public Lovable dashboard with a Learn section linking each skill to free resources. Cut API calls ~60% by moving dedup ahead of the LLM step, and migrated the pipeline to a new data source mid-project after the original API silently failed.</p>
+        <div class="tech-tags">
+          <span>n8n</span><span>Google Gemini</span><span>Supabase</span><span>PostgreSQL</span><span>Lovable</span><span>JSearch API</span>
+        </div>
+        <a href="https://internshipinsight.lovable.app/" class="cta-btn" target="_blank">View Project</a>
+      </div>
       <div class="project-card">
         <div class="project-meta"><span class="project-category">[AI Automation]</span></div>
         <h3>Post-Meeting Email Automation Engine</h3>
@@ -533,6 +581,8 @@
           <span>Pandas</span>
           <span>Matplotlib</span>
           <span>SQL</span>
+          <span>PostgreSQL</span>
+          <span>Supabase</span>
           <span>Docker</span>
           <span>n8n</span>
           <span>AI Agents</span>
@@ -583,18 +633,16 @@
 
       <div class="cards-grid">
 
-            <!-- Freshman Mentor Program -->
+            <!-- Women Who Compute -->
             <div class="carousel-card" data-aos="fade-up">
-              <h3 class="work-title">Freshman Mentor</h3>
-              <p class="company-name">Freshman Mentor Program at UT Dallas</p>
-              <p class="work-time">August 2025 – Present</p>
+              <h3 class="work-title">Secretary</h3>
+              <p class="company-name">Women Who Compute, UT Dallas</p>
+              <p class="work-time">July 2026 – Present</p>
               <div class="work-desc">
-                <p>Support first-year students in their academic, social, and personal transition to college life</p>
+                <p>Support the executive board in running Women Who Compute's programming for women and non-binary students in computing at UTD.</p>
                 <ul>
-                  <li data-aos="fade-up" data-aos-delay="100">Guide mentees on academic planning, campus resources, and study strategies</li>
-                  <li data-aos="fade-up" data-aos-delay="150">Conduct regular check-ins to provide peer support and build confidence</li>
-                  <li data-aos="fade-up" data-aos-delay="200">Share practical advice on time management, involvement, and campus life</li>
-                  <li data-aos="fade-up" data-aos-delay="250">Foster a welcoming and inclusive environment within the UTD community</li>
+                  <li data-aos="fade-up" data-aos-delay="100">Maintain meeting records, agendas, and internal communications for the executive board</li>
+                  <li data-aos="fade-up" data-aos-delay="150">Coordinate event logistics and member outreach alongside fellow officers</li>
                 </ul>
               </div>
             </div>
@@ -615,17 +663,18 @@
               </div>
             </div>
 
-            <!-- Burleson Working Group -->
+            <!-- Freshman Mentor Program -->
             <div class="carousel-card" data-aos="fade-up">
-              <h3 class="work-title">Short-Term Working Group Member</h3>
-              <p class="company-name">Erik Jonsson School of Engineering & Computer Science, UT Dallas</p>
-              <p class="work-time">February 2026 – March 2026</p>
+              <h3 class="work-title">Freshman Mentor</h3>
+              <p class="company-name">Freshman Mentor Program at UT Dallas</p>
+              <p class="work-time">August 2025 – May 2026</p>
               <div class="work-desc">
-                <p>Worked with Dr. Dan Burleson to build a leadership and mentoring framework for the ECS First Year Program, launching Fall 2026.</p>
+                <p>Support first-year students in their academic, social, and personal transition to college life</p>
                 <ul>
-                  <li data-aos="fade-up" data-aos-delay="100">Designed a leadership and mentoring framework for undergraduate TAs from the ground up</li>
-                  <li data-aos="fade-up" data-aos-delay="150">Collaborated with a small student team to shape how first-year students experience STEM at UTD</li>
-                  <li data-aos="fade-up" data-aos-delay="200">Framework set to go live for the First Year Program in Fall 2026</li>
+                  <li data-aos="fade-up" data-aos-delay="100">Guide mentees on academic planning, campus resources, and study strategies</li>
+                  <li data-aos="fade-up" data-aos-delay="150">Conduct regular check-ins to provide peer support and build confidence</li>
+                  <li data-aos="fade-up" data-aos-delay="200">Share practical advice on time management, involvement, and campus life</li>
+                  <li data-aos="fade-up" data-aos-delay="250">Foster a welcoming and inclusive environment within the UTD community</li>
                 </ul>
               </div>
             </div>
@@ -642,6 +691,21 @@
                   <li data-aos="fade-up" data-aos-delay="150">Collaborating with campus leaders and the Perplexity team</li>
                   <li data-aos="fade-up" data-aos-delay="200">Completing performance-based challenges with commission incentives</li>
                   <li data-aos="fade-up" data-aos-delay="250">Providing product feedback with early access to Pro features</li>
+                </ul>
+              </div>
+            </div>
+
+            <!-- Burleson Working Group -->
+            <div class="carousel-card" data-aos="fade-up">
+              <h3 class="work-title">Short-Term Working Group Member</h3>
+              <p class="company-name">Erik Jonsson School of Engineering & Computer Science, UT Dallas</p>
+              <p class="work-time">February 2026 – March 2026</p>
+              <div class="work-desc">
+                <p>Worked with Dr. Dan Burleson to build a leadership and mentoring framework for the ECS First Year Program, launching Fall 2026.</p>
+                <ul>
+                  <li data-aos="fade-up" data-aos-delay="100">Designed a leadership and mentoring framework for undergraduate TAs from the ground up</li>
+                  <li data-aos="fade-up" data-aos-delay="150">Collaborated with a small student team to shape how first-year students experience STEM at UTD</li>
+                  <li data-aos="fade-up" data-aos-delay="200">Framework set to go live for the First Year Program in Fall 2026</li>
                 </ul>
               </div>
             </div>
