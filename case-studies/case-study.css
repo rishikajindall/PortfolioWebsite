@@ -1,0 +1,43 @@
+body.cs{background:var(--bg);color:var(--text);font-family:'Inter',sans-serif;line-height:1.7}
+.cs .navbar{display:flex;justify-content:space-between;align-items:center;padding:1.2rem 6vw;position:sticky;top:0;background:rgba(13,17,23,.85);backdrop-filter:blur(10px);border-bottom:1px solid var(--border);z-index:10}
+.cs-logo{text-decoration:none}
+.cs-back{color:var(--text-muted);text-decoration:none;font-family:var(--mono);font-size:.85rem}
+.cs-back:hover{color:var(--accent)}
+.cs-wrap{max-width:860px;margin:0 auto;padding:4rem 1.5rem 3rem}
+.cs-kicker{font-family:var(--mono);color:var(--accent);font-size:.8rem;letter-spacing:.04em;text-transform:uppercase;margin-bottom:.8rem}
+.cs-hero h1{font-family:var(--heading);font-size:clamp(2.4rem,6vw,3.6rem);line-height:1.1;margin:0 0 1rem}
+.cs-lede{font-size:1.2rem;color:var(--text-muted);max-width:680px}
+.cs-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;margin:2.5rem 0}
+.cs-stats div,.cs-numbers div{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:1.1rem 1rem;font-size:.82rem;color:var(--text-muted)}
+.cs-stats span,.cs-numbers span{display:block;font-family:var(--heading);font-size:1.7rem;font-weight:700;color:var(--accent);margin-bottom:.2rem;white-space:nowrap}
+.cs-meta{display:grid;grid-template-columns:1fr 1fr 2fr;gap:1.2rem;padding-top:1.5rem;border-top:1px solid var(--border);font-size:.9rem;color:var(--text-muted)}
+.cs-meta b{display:block;color:var(--text);font-family:var(--mono);font-size:.75rem;text-transform:uppercase;letter-spacing:.06em;margin-bottom:.2rem}
+.cs-block{margin-top:4rem}
+.cs-block h2{font-family:var(--heading);font-size:1.7rem;margin:0 0 1rem;display:flex;align-items:baseline;gap:.8rem}
+.cs-block h2 span{font-family:var(--mono);font-size:.9rem;color:var(--accent)}
+.cs-block p{color:#c9d1d9;margin:0 0 1rem}
+.cs-list{padding-left:1.2rem;color:#c9d1d9}
+.cs-list li{margin-bottom:.6rem}
+.cs-list b,.cs-block p b{color:var(--text)}
+.cs-decision{border-left:3px solid var(--accent);background:var(--surface);border-radius:0 12px 12px 0;padding:1.1rem 1.4rem;margin-bottom:1rem}
+.cs-decision h3{font-family:var(--heading);font-size:1.1rem;margin:0 0 .4rem;color:var(--text)}
+.cs-decision p{margin:0;font-size:.95rem}
+.cs-diagram{display:flex;align-items:center;gap:.6rem;background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:1.4rem;overflow-x:auto}
+.cs-diagram .col{display:flex;flex-direction:column;gap:.6rem;min-width:140px;flex:1}
+.cs-diagram .col.wide{flex:1.6;min-width:200px}
+.cs-diagram .arrow{color:var(--accent);font-size:1.4rem;flex:0 0 auto}
+.cs-diagram .node{border:1px solid var(--border);border-radius:10px;padding:.7rem .8rem;font-family:var(--heading);font-weight:600;font-size:.9rem;background:var(--surface-2)}
+.cs-diagram .node small{display:block;font-family:'Inter',sans-serif;font-weight:400;font-size:.72rem;color:var(--text-muted);margin-top:.25rem;line-height:1.4}
+.cs-diagram .src{border-color:rgba(167,139,250,.4)}
+.cs-diagram .api{border-color:rgba(251,191,36,.4)}
+.cs-diagram .db{border-color:rgba(125,211,252,.55);box-shadow:0 0 24px rgba(125,211,252,.08)}
+.cs-diagram .out{border-color:rgba(52,211,153,.45)}
+.cs-numbers{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;margin-top:1.4rem}
+.cs-cta{margin-top:4.5rem;padding:2rem;border:1px solid var(--border);border-radius:16px;background:linear-gradient(135deg,var(--accent-tint),transparent);text-align:center}
+.cs-cta p{color:var(--text);font-size:1.05rem;margin:0 0 1.2rem}
+.cs-cta div{display:flex;gap:.8rem;justify-content:center;flex-wrap:wrap}
+.cta-outline{background:transparent!important;border:1px solid var(--accent);color:var(--accent)!important}
+.cs .footer{text-align:center;color:var(--text-muted);padding:2rem;font-size:.85rem}
+@media(max-width:760px){.cs-stats,.cs-numbers{grid-template-columns:1fr 1fr}.cs-meta{grid-template-columns:1fr}.cs-diagram{flex-direction:column;align-items:stretch}.cs-diagram .arrow{transform:rotate(90deg);align-self:center}}
+.cs header{position:sticky;top:0;z-index:10;padding:0;margin:0;background:rgba(13,17,23,.9);backdrop-filter:blur(10px);border-bottom:1px solid var(--border)}
+.cs header .navbar{position:static;max-width:none;margin:0;border:0;background:none;width:auto}

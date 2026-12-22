@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Case Study: Jonsson Tour Tracker | Rishika Jindal</title>
+  <meta name="description" content="How I designed and built the Jonsson Tour Tracker, the internal platform UT Dallas's Jonsson Ambassador team runs on. First response to families went from 7+ days to a ~27 hour median." />
+  <meta property="og:title" content="Case Study: Jonsson Tour Tracker | Rishika Jindal" />
+  <meta property="og:description" content="Audited workflows in Postgres, business-day deadlines, deduplicated alerts and 250 tests. First response to families: 7+ days to ~27 hours." />
+  <link rel="stylesheet" href="../style.css?v=20261221" />
+  <link rel="stylesheet" href="case-study.css?v=20261221" />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+</head>
+<body class="cs">
+  <header>
+    <nav class="navbar">
+      <a class="nav-logo cs-logo" href="../index.html">Rishika Jindal</a>
+      <a class="cs-back" href="../index.html#projects">← Back to portfolio</a>
+    </nav>
+  </header>
+
+  <main class="cs-wrap">
+
+    <section class="cs-hero">
+      <p class="cs-kicker">Case study · Built and shipped solo · In daily use since Nov 2026</p>
+      <h1>Jonsson Tour Tracker</h1>
+      <p class="cs-lede">The internal platform UT Dallas’s Jonsson School Ambassador team uses to handle every campus tour request, from the moment a family submits the form to the thank-you after their visit.</p>
+      <div class="cs-stats">
+        <div><span>7d → 27h</span>median first response to families</div>
+        <div><span>160+</span>requests handled</div>
+        <div><span>60+</span>tours completed</div>
+        <div><span>250</span>automated tests</div>
+      </div>
+      <div class="cs-meta">
+        <div><b>Role</b>Product, design, engineering</div>
+        <div><b>Users</b>Ambassador team + program manager</div>
+        <div><b>Stack</b>React · TypeScript · TanStack Start · PostgreSQL (Supabase) · Drizzle · Web Push</div>
+      </div>
+    </section>
+
+    <section class="cs-block">
+      <h2><span>01</span>The problem</h2>
+      <p>Families request campus tours through a Qualtrics form. Before the tracker, those requests landed in two spreadsheets that nobody kept current, and one person (me) re-typed every submission by hand. Nobody knew who owned a request, nothing reminded anyone to follow up, and families sometimes waited more than a week for a first reply.</p>
+      <p>The job: make sure every family gets a fast, correct answer, without adding work for a team of busy students.</p>
+    </section>
+
+    <section class="cs-block">
+      <h2><span>02</span>Constraints that shaped the design</h2>
+      <ul class="cs-list">
+        <li><b>The form had to stay on Qualtrics.</b> It’s the university-approved intake, so the tracker had to ingest it, not replace it.</li>
+        <li><b>No sending domain and no budget.</b> The app could not email families or even send alert emails, and it had to run as close to free as possible.</li>
+        <li><b>Family communication stays in Outlook.</b> Every reply goes from the team’s shared mailbox, so the tracker logs and links email instead of sending it.</li>
+        <li><b>Student schedules.</b> Deadlines had to respect weekends, Central time and dates the office is closed.</li>
+      </ul>
+    </section>
+
+    <section class="cs-block">
+      <h2><span>03</span>Architecture</h2>
+      <div class="cs-diagram" role="img" aria-label="Architecture: Qualtrics, Outlook and CSV imports flow into authenticated intake routes, which call SQL functions in Postgres. A 15-minute scheduler sends deduplicated push and Teams alerts. The React app reads through row-level security.">
+        <div class="col">
+          <div class="node src">Qualtrics form<small>webhook</small></div>
+          <div class="node src">Outlook shared mailbox<small>Power Automate sync</small></div>
+          <div class="node src">CSV / legacy sheet<small>one-time import</small></div>
+        </div>
+        <div class="arrow">→</div>
+        <div class="col">
+          <div class="node api">Intake routes<small>secret-header auth · raw-body parsing · every call logged</small></div>
+          <div class="node api">Scheduler tick<small>every 15 min</small></div>
+        </div>
+        <div class="arrow">→</div>
+        <div class="col wide">
+          <div class="node db">PostgreSQL
+            <small>insert triggers: ref code, urgency, routing, first deadline, duplicate flag</small>
+            <small>audited RPCs: claim · pass · reassign · log_email · set_visit</small>
+            <small>business-day math · row-level security · event log</small>
+          </div>
+        </div>
+        <div class="arrow">→</div>
+        <div class="col">
+          <div class="node out">React app<small>Today · Board · Calendar · Inbox · Admin</small></div>
+          <div class="node out">Web Push + Teams<small>deduplicated alerts</small></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="cs-block">
+      <h2><span>04</span>Key engineering decisions</h2>
+
+      <div class="cs-decision">
+        <h3>Every status change goes through one audited path</h3>
+        <p>The UI never writes a request’s status directly. Claiming, passing, reassigning, logging an email and scheduling a visit each go through a Postgres function that checks an allowed-moves table, sets the next deadline and writes an event row. <b>Why:</b> with several people working the same queue, the database has to be the referee. Two ambassadors can’t both claim a request, and every change has a history.</p>
+      </div>
+
+      <div class="cs-decision">
+        <h3>Every intake path behaves identically</h3>
+        <p>Reference codes, urgency, routing stage, the first deadline and duplicate detection are all set by a trigger on insert, not in application code. <b>Why:</b> a request typed in by hand, imported from the old sheet or posted by the Qualtrics webhook gets exactly the same treatment, so there is no “special” path to get wrong.</p>
+      </div>
+
+      <div class="cs-decision">
+        <h3>Deadlines are business days, computed in one place</h3>
+        <p>Business-day and business-hour math lives in SQL, in Central time, skipping weekends and closed dates. <b>Why:</b> “reply within 2 business days” has to mean the same thing on the dashboard, in the alerts and in the reports. Defining it once removed a whole class of off-by-a-weekend bugs.</p>
+      </div>
+
+      <div class="cs-decision">
+        <h3>Escalation that finds someone without spamming everyone</h3>
+        <p>A new request first goes to ambassadors in the family’s intended major. If nobody takes it, it widens to the whole team, then reaches the program manager. Passing a request reroutes it immediately while keeping the original deadlines. All alerts run through a single scheduler function that takes the current time as a parameter and deduplicates every notification. <b>Why:</b> passing a time parameter makes time-based behavior testable, and dedupe means nobody gets the same alert twice.</p>
+      </div>
+
+      <div class="cs-decision">
+        <h3>Intake that survives messy real-world input</h3>
+        <p>Qualtrics posts with inconsistent content types, placeholder answers and half-finished responses. The intake route reads the raw body, finds the JSON wherever it sits, treats placeholders as empty, skips unfinished responses, and logs every call so a rejected submission can be debugged from the settings page. <b>Why:</b> the first versions silently dropped real requests. Making intake observable fixed it for good.</p>
+      </div>
+
+      <div class="cs-decision">
+        <h3>Security in layers, not just in the UI</h3>
+        <p>Access is an allowlist of university emails, checked when a sign-in code is requested, again by a database trigger on account creation, and again by row-level security on every table. A trigger stops non-admins from changing their own role. <b>Why:</b> the app holds families’ contact details, so I didn’t want a single check standing between them and the internet.</p>
+      </div>
+
+      <div class="cs-decision">
+        <h3>AI that advises, never acts</h3>
+        <p>Incoming family emails are classified by a model that suggests a reply and flags simple thank-you messages that need no action. It never changes a request’s status. <b>Why:</b> a wrong suggestion costs a few seconds; a wrong automatic status change could leave a family without a reply.</p>
+      </div>
+    </section>
+
+    <section class="cs-block">
+      <h2><span>05</span>Results</h2>
+      <ul class="cs-list">
+        <li><b>First response to families dropped from 7+ days to a ~27 hour median.</b></li>
+        <li><b>160+ requests</b> handled and <b>60+ tours</b> completed through the platform, replacing both spreadsheets.</li>
+        <li>Manual data entry went to zero: requests arrive from the form on their own.</li>
+        <li>The program manager gets a workload view, a weekly digest and one-click exports in the format the office already used.</li>
+      </ul>
+    </section>
+
+    <section class="cs-block">
+      <h2><span>06</span>How it stays reliable</h2>
+      <p><b>250 automated tests across 34 suites</b> cover intake parsing, date handling, routing, overdue rules, exports and permissions. Pure logic is kept out of the UI so it can be tested without a browser, and a connection health page shows the state of every integration.</p>
+      <div class="cs-numbers">
+        <div><span>~21k</span>lines of TypeScript</div>
+        <div><span>46</span>database migrations</div>
+        <div><span>46</span>SQL functions</div>
+        <div><span>27</span>row-level security policies</div>
+      </div>
+    </section>
+
+    <section class="cs-block">
+      <h2><span>07</span>What I’d do next</h2>
+      <ul class="cs-list">
+        <li>Pull ambassador availability straight from their calendars instead of typed-in schedules.</li>
+        <li>Turn on gentle nudges for teammates who haven’t opened the tracker in a few days, once the spring semester starts.</li>
+        <li>Load-test simultaneous claims with real concurrent users, beyond the isolated database tests.</li>
+      </ul>
+    </section>
+
+    <section class="cs-cta">
+      <p>The app holds real families’ information, so it isn’t public. I’m happy to walk through the code and a live demo in an interview.</p>
+      <div>
+        <a class="cta-btn" href="mailto:rishikaajindal@gmail.com">Email me</a>
+        <a class="cta-btn cta-outline" href="https://www.linkedin.com/in/rishikajindal" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="cta-btn cta-outline" href="../index.html#projects">More projects</a>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer"><p>© 2026 Rishika Jindal</p></footer>
+</body>
+</html>
