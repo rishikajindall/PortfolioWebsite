@@ -55,6 +55,7 @@ function runTerminal() {
 }
 
 window.showTab = function (tab) {
+  if (!document.getElementById(`${tab}-projects`)) return;
   document.getElementById("technical-projects").classList.add("hidden");
   document.getElementById("design-projects").classList.add("hidden");
   document.querySelectorAll(".tab-btn").forEach(btn => btn.classList.remove("active"));
