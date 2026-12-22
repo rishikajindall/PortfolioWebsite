@@ -120,20 +120,44 @@
         <h3>AI that advises, never acts</h3>
         <p>Incoming family emails are classified by a model that suggests a reply and flags simple thank-you messages that need no action. It never changes a request’s status. <b>Why:</b> a wrong suggestion costs a few seconds; a wrong automatic status change could leave a family without a reply.</p>
       </div>
+
+      <div class="cs-decision">
+        <h3>Alerts designed against alert fatigue</h3>
+        <p>Teams messages only go to the person who has to act, at most once per request and alert type per day. Team-wide updates stay in the in-app bell and push notifications, and nudges about inactivity stay paused until the team agrees to them. <b>Why:</b> a tool that pings people too much gets muted, and a muted tracker is worse than no tracker.</p>
+      </div>
+
+      <div class="cs-decision">
+        <h3>Mistakes are cheap to undo</h3>
+        <p>Claiming a request comes with a 30-second undo, and passing, closing or marking a request done all have guarded undo paths that run through the same audited functions. <b>Why:</b> people move fast on their phones between classes. A misclick should cost five seconds, not a family left without a reply.</p>
+      </div>
     </section>
 
     <section class="cs-block">
-      <h2><span>05</span>Results</h2>
+      <h2><span>05</span>Hardening it before handing it to the team</h2>
+      <p>Before inviting the whole team, I ran two full QA passes on my own system and fixed what I found:</p>
+      <ul class="cs-list">
+        <li><b>Privacy:</b> intake logs no longer store families’ personal information, and database helper functions can no longer be called anonymously.</li>
+        <li><b>Security:</b> sign-in links can only send people back to the tracker itself, which closes an open-redirect hole.</li>
+        <li><b>Performance:</b> the shared email list now sends a preview of each message instead of the full body, which made each refresh <b>58% smaller</b>. I checked that the results stayed identical across all 360 real emails before shipping it.</li>
+        <li><b>Real-world dates:</b> a request typed in December for “Jan 15” now lands in next January, and the official UT Dallas closure calendar syncs in daily, so no one books a tour on a day the campus is closed.</li>
+        <li><b>Search that finds the right request:</b> fuzzy matching was hiding exact matches, so QuickFind (Ctrl/Cmd+K) now checks exact reference codes, every word and phone numbers first.</li>
+      </ul>
+    </section>
+
+    <section class="cs-block">
+      <h2><span>06</span>Results</h2>
       <ul class="cs-list">
         <li><b>First response to families dropped from 7+ days to a ~27 hour median.</b></li>
         <li><b>160+ requests</b> handled and <b>60+ tours</b> completed through the platform, replacing both spreadsheets.</li>
         <li>Manual data entry went to zero: requests arrive from the form on their own.</li>
+        <li>Replies to families start as drafts inside the original Outlook thread, using the team’s own templates, with suggested tour times checked against the ambassador’s Outlook calendar.</li>
+        <li>Ambassadors can hand off a visit they can’t make, and a teammate accepts or declines it, so nothing silently falls through.</li>
         <li>The program manager gets a workload view, a weekly digest and one-click exports in the format the office already used.</li>
       </ul>
     </section>
 
     <section class="cs-block">
-      <h2><span>06</span>How it stays reliable</h2>
+      <h2><span>07</span>How it stays reliable</h2>
       <p><b>250 automated tests across 34 suites</b> cover intake parsing, date handling, routing, overdue rules, exports and permissions. Pure logic is kept out of the UI so it can be tested without a browser, and a connection health page shows the state of every integration.</p>
       <div class="cs-numbers">
         <div><span>~21k</span>lines of TypeScript</div>
@@ -144,11 +168,11 @@
     </section>
 
     <section class="cs-block">
-      <h2><span>07</span>What I’d do next</h2>
+      <h2><span>08</span>What I’d do next</h2>
       <ul class="cs-list">
-        <li>Pull ambassador availability straight from their calendars instead of typed-in schedules.</li>
-        <li>Turn on gentle nudges for teammates who haven’t opened the tracker in a few days, once the spring semester starts.</li>
         <li>Load-test simultaneous claims with real concurrent users, beyond the isolated database tests.</li>
+        <li>Confirm phone push and Teams delivery end to end on real devices.</li>
+        <li>Turn on the inactivity nudges once the team agrees on them for the spring semester.</li>
       </ul>
     </section>
 
